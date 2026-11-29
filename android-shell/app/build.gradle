@@ -52,6 +52,15 @@ android {
         signingConfigs {
             release {
                 storeFile file(ksFile)
+                signingConfigs { 
+                    release { 
+                        storeFile file(ksFile) 
+                        storeType 'PKCS12' 
+                        storePassword System.getenv("SHELL_KEYSTORE_PASSWORD") 
+                        keyAlias System.getenv("SHELL_KEY_ALIAS") 
+                        keyPassword System.getenv("SHELL_KEY_PASSWORD") 
+                    } 
+                }
                 storePassword System.getenv("SHELL_KEYSTORE_PASSWORD")
                 keyAlias System.getenv("SHELL_KEY_ALIAS")
                 keyPassword System.getenv("SHELL_KEY_PASSWORD")
